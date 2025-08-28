@@ -1,0 +1,62 @@
+#include <stdio.h>
+#include <unistd.h> // For sleep()
+
+struct Student {
+    char name[50];
+    char tag[50];
+};
+
+void loadingAnimation() {
+    printf("Loading");
+    fflush(stdout);
+    for(int i = 0; i < 5; i++) {
+        printf(".");
+        fflush(stdout);
+        sleep(1);
+    }
+    printf("\n\n");
+}
+
+int main() {
+    printf("********************************************\n");
+    printf("           🎉 Surprise for Our Sir 🎉\n");
+    printf("********************************************\n\n");
+
+    printf("Sir's Name   : Asghar Sab\n");
+    printf("Subject      : Computer Teacher\n");
+    printf("Description  : This is a good and our favourite teacher\n");
+    printf("               and also a hardworking teacher.\n\n");
+
+    printf("                ---- By Hashir ----\n\n");
+
+    struct Student students[6] = {
+        {"Abdullah Aziz", "Favourite + Topper"},
+        {"Tanveer", "Hardworking"},
+        {"Zain Ch", "Hardworking"},
+        {"Hashir", "Interested in C"},
+        {"Saad", "Fat Boy"},
+        {"BABA (A.A)", "Famous"}
+    };
+
+    printf("Our 2nd Year Students (Names Hidden):\n");
+    for(int i = 0; i < 6; i++) {
+        printf("%d) %s -> [Hidden]\n", i + 1, students[i].tag);
+    }
+
+    int choice;
+    printf("\nEnter which tag you want to reveal (1-6): ");
+    scanf("%d", &choice);
+
+    printf("\n");
+    loadingAnimation();
+
+    if (choice >= 1 && choice <= 6) {
+        printf("🎉 Reveal 🎉\n");
+        printf("Tag  : %s\n", students[choice - 1].tag);
+        printf("Name : %s\n", students[choice - 1].name);
+    } else {
+        printf("Invalid choice!\n");
+    }
+
+    return 0;
+}
